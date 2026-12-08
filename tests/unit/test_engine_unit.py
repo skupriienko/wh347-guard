@@ -9,15 +9,15 @@ from pathlib import Path
 
 import pytest
 
-from wh347_davis_bacon_guard.engine import (
+from wh347_guard.engine import (
     check_apprentice_ratio,
     validate_ein,
     validate_payroll,
     validate_wage_determination_id,
     verify_receipt,
 )
-from wh347_davis_bacon_guard.license_guard import LicenseError, check_license, require_license
-from wh347_davis_bacon_guard.models import (
+from wh347_guard.license_guard import LicenseError, check_license, require_license
+from wh347_guard.models import (
     CertifiedPayrollSubmission,
     WageClassification,
     WorkerPayrollRow,

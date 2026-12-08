@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for wh347-davis-bacon-guard."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for wh347-guard."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sys
 from decimal import Decimal, InvalidOperation
 from typing import Any, BinaryIO
 
-from wh347_davis_bacon_guard.engine import (
+from wh347_guard.engine import (
     ENGINE_VERSION,
     OVERTIME_MULTIPLIER,
     PAY_TOLERANCE,
@@ -17,7 +17,7 @@ from wh347_davis_bacon_guard.engine import (
     validate_wage_determination_id,
     verify_receipt,
 )
-from wh347_davis_bacon_guard.license_guard import LicenseError, require_license
+from wh347_guard.license_guard import LicenseError, require_license
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB frame guard
@@ -194,7 +194,7 @@ def handle_jsonrpc_request(request: dict[str, Any]) -> dict[str, Any] | None:
                 "protocolVersion": MCP_PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {
-                    "name": "wh347-davis-bacon-guard-mcp",
+                    "name": "wh347-guard-mcp",
                     "version": ENGINE_VERSION,
                 },
             },

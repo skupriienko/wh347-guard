@@ -6,8 +6,8 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from wh347_davis_bacon_guard.engine import validate_payroll
-from wh347_davis_bacon_guard.models import (
+from wh347_guard.engine import validate_payroll
+from wh347_guard.models import (
     CertifiedPayrollSubmission,
     WageClassification,
     WorkerPayrollRow,

@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "wh347-davis-bacon-guard"
-version = "0.1.0"
-description = "Zero-dependency US DOL Form WH-347 Certified Payroll, Davis-Bacon Prevailing Wage, Fringe Benefit Credit & Apprentice-to-Journeyworker Ratio Guard"
+name = "wh347-guard"
+version = "0.1.1"
+description = "Stop US DOL WH-347 certified payroll rejections and Davis-Bacon back-wage penalties before submission: prevailing wage, fringe benefit credit, CWHSSA overtime, and apprentice ratio guard."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -49,14 +49,19 @@ dev = [
 ]
 
 [project.scripts]
-wh347-davis-bacon-guard = "wh347_davis_bacon_guard.cli:main"
-wh347-davis-bacon-guard-mcp = "wh347_davis_bacon_guard.mcp_server:main"
+wh347-guard = "wh347_guard.cli:main"
+wh347-guard-mcp = "wh347_guard.mcp_server:main"
+
+[project.urls]
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/wh347-guard"
+Issues = "https://github.com/skupriienko/wh347-guard/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-wh347_davis_bacon_guard = ["py.typed"]
+wh347_guard = ["py.typed"]
 
 [tool.ruff]
 target-version = "py311"

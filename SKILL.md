@@ -1,19 +1,19 @@
 ---
-name: wh347-davis-bacon-guard
+name: wh347-guard
 description: Validate US DOL Form WH-347 certified payrolls, Davis-Bacon prevailing wage floors, CWHSSA overtime, fringe credits, and apprentice ratios.
 ---
 
-# wh347-davis-bacon-guard Skill
+# wh347-guard Skill
 
 Zero-dependency pre-flight compliance guard for US **DOL Form WH-347 Certified Payroll** and **Davis-Bacon / CWHSSA** wage determinations.
 
 ## Commands
 
-- `wh347-davis-bacon-guard validate <file>` — Validate WH-347 JSON payroll and emit report with canonical SHA-256 receipt.
-- `wh347-davis-bacon-guard check-wd <wd_id>` — Validate DOL Wage Determination ID (`SSYYYYNNNN`).
-- `wh347-davis-bacon-guard check-ratio --apprentices N --journeyworkers M --max-ratio A:J` — Check 29 CFR 5.5(a)(4) apprentice ratio.
-- `wh347-davis-bacon-guard verify-receipt <file> <sha256>` — Verify canonical SHA-256 audit receipt.
-- `wh347-davis-bacon-guard-mcp` — Run MCP 2026-07-28 stdio JSON-RPC 2.0 server (4 MiB frame guard).
+- `wh347-guard validate <file>` — Validate WH-347 JSON payroll and emit report with canonical SHA-256 receipt.
+- `wh347-guard check-wd <wd_id>` — Validate DOL Wage Determination ID (`SSYYYYNNNN`).
+- `wh347-guard check-ratio --apprentices N --journeyworkers M --max-ratio A:J` — Check 29 CFR 5.5(a)(4) apprentice ratio.
+- `wh347-guard verify-receipt <file> <sha256>` — Verify canonical SHA-256 audit receipt.
+- `wh347-guard-mcp` — Run MCP 2026-07-28 stdio JSON-RPC 2.0 server (4 MiB frame guard).
 
 ## Deterministic Rules
 

@@ -1,4 +1,4 @@
-"""Command-line interface for wh347-davis-bacon-guard."""
+"""Command-line interface for wh347-guard."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from wh347_davis_bacon_guard.engine import (
+from wh347_guard.engine import (
     ENGINE_VERSION,
     check_apprentice_ratio,
     parse_payroll_json,
@@ -15,8 +15,8 @@ from wh347_davis_bacon_guard.engine import (
     validate_wage_determination_id,
     verify_receipt,
 )
-from wh347_davis_bacon_guard.license_guard import LicenseError, require_license
-from wh347_davis_bacon_guard.models import CertifiedPayrollSubmission
+from wh347_guard.license_guard import LicenseError, require_license
+from wh347_guard.models import CertifiedPayrollSubmission
 
 
 def _load_payroll(path: Path) -> CertifiedPayrollSubmission:
@@ -37,7 +37,7 @@ def _parse_ratio(raw: str) -> tuple[int, int]:
 def build_parser() -> argparse.ArgumentParser:
     """Build the CLI argument parser."""
     parser = argparse.ArgumentParser(
-        prog="wh347-davis-bacon-guard",
+        prog="wh347-guard",
         description="US DOL Form WH-347 Certified Payroll & Davis-Bacon Guard",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {ENGINE_VERSION}")

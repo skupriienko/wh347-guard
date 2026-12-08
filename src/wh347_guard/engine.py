@@ -10,7 +10,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-from wh347_davis_bacon_guard.models import (
+from wh347_guard.models import (
     CertifiedPayrollSubmission,
     GuardReport,
     ValidationFinding,
@@ -19,7 +19,7 @@ from wh347_davis_bacon_guard.models import (
     WorkerRole,
 )
 
-ENGINE_VERSION = "0.1.0"
+ENGINE_VERSION = "0.1.1"
 REGULAR_HOURS_CAP = Decimal("40.0")
 OVERTIME_MULTIPLIER = Decimal("1.5")
 PAY_TOLERANCE = Decimal("0.02")

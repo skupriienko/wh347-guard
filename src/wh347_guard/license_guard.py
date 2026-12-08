@@ -1,4 +1,4 @@
-"""Zero-dependency commercial license guard for wh347-davis-bacon-guard."""
+"""Zero-dependency commercial license guard for wh347-guard."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ class LicenseStatus:
 
 def default_license_path() -> Path:
     """Return default user-scoped license key path under Path.home()."""
-    return Path.home() / ".wh347-davis-bacon-guard" / "license.key"
+    return Path.home() / ".wh347-guard" / "license.key"
 
 
 def is_valid_license_format(token: str) -> bool:

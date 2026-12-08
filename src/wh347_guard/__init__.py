@@ -1,6 +1,6 @@
 """US DOL Form WH-347 Certified Payroll & Davis-Bacon Compliance Guard."""
 
-from wh347_davis_bacon_guard.engine import (
+from wh347_guard.engine import (
     ENGINE_VERSION,
     check_apprentice_ratio,
     compute_canonical_receipt,
@@ -10,13 +10,13 @@ from wh347_davis_bacon_guard.engine import (
     validate_wage_determination_id,
     verify_receipt,
 )
-from wh347_davis_bacon_guard.license_guard import (
+from wh347_guard.license_guard import (
     LicenseError,
     LicenseStatus,
     check_license,
     require_license,
 )
-from wh347_davis_bacon_guard.models import (
+from wh347_guard.models import (
     CertifiedPayrollSubmission,
     GuardReport,
     Severity,

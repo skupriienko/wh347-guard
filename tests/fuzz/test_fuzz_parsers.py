@@ -8,12 +8,12 @@ import string
 
 import pytest
 
-from wh347_davis_bacon_guard.engine import (
+from wh347_guard.engine import (
     parse_payroll_json,
     validate_ein,
     validate_wage_determination_id,
 )
-from wh347_davis_bacon_guard.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
+from wh347_guard.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
 
 
 def test_fuzz_arbitrary_wd_and_ein_strings() -> None:

@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from wh347_davis_bacon_guard.cli import main as cli_main
-from wh347_davis_bacon_guard.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from wh347_guard.cli import main as cli_main
+from wh347_guard.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def _sample_payroll_dict() -> dict[str, object]:
