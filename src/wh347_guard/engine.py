@@ -19,7 +19,7 @@ from wh347_guard.models import (
     WorkerRole,
 )
 
-ENGINE_VERSION = "0.1.1"
+ENGINE_VERSION = "0.1.2"
 REGULAR_HOURS_CAP = Decimal("40.0")
 OVERTIME_MULTIPLIER = Decimal("1.5")
 PAY_TOLERANCE = Decimal("0.02")
