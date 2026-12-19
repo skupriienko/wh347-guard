@@ -27,18 +27,83 @@ PAY_TOLERANCE = Decimal("0.02")
 _WD_PATTERN = re.compile(r"^([A-Z]{2})(20\d{2})(\d{4})$")
 _US_JURISDICTIONS = frozenset(
     {
-        "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
-        "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
-        "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
-        "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC",
-        "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
-        "DC", "PR", "VI", "GU", "AS", "MP",
+        "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WA",
+        "WV",
+        "WI",
+        "WY",
+        "DC",
+        "PR",
+        "VI",
+        "GU",
+        "AS",
+        "MP",
     }
 )
 _INVALID_EIN_PREFIXES = frozenset(
     {
-        "00", "07", "08", "09", "17", "18", "19", "28", "29",
-        "49", "69", "70", "78", "79", "89", "96", "97",
+        "00",
+        "07",
+        "08",
+        "09",
+        "17",
+        "18",
+        "19",
+        "28",
+        "29",
+        "49",
+        "69",
+        "70",
+        "78",
+        "79",
+        "89",
+        "96",
+        "97",
     }
 )
 
@@ -151,9 +216,8 @@ def _check_worker_row(
                 )
             )
 
-    if (
-        worker.bona_fide_fringe_hourly < Decimal("0")
-        or worker.cash_in_lieu_fringe_hourly < Decimal("0")
+    if worker.bona_fide_fringe_hourly < Decimal("0") or worker.cash_in_lieu_fringe_hourly < Decimal(
+        "0"
     ):
         findings.append(
             ValidationFinding(
@@ -540,9 +604,7 @@ def parse_payroll_json(data: dict[str, Any]) -> CertifiedPayrollSubmission:
                 ),
                 reported_gross_pay=_dec(w["reported_gross_pay"], "reported_gross_pay"),
                 fica_tax=_dec(w.get("fica_tax", "0"), "fica_tax"),
-                federal_withholding=_dec(
-                    w.get("federal_withholding", "0"), "federal_withholding"
-                ),
+                federal_withholding=_dec(w.get("federal_withholding", "0"), "federal_withholding"),
                 state_withholding=_dec(w.get("state_withholding", "0"), "state_withholding"),
                 authorized_other_deductions=_dec(
                     w.get("authorized_other_deductions", "0"), "authorized_other_deductions"
